@@ -1,12 +1,11 @@
-# PixelHQ Ultra: The Observability Layer
+# PixelHQ ULTRA — LoveLogicAI flagship
 
-PixelHQ Ultra provides the 1:1 visual harness for the Sentinel Mesh. It delivers a high-density, production-quality interface for managing autonomous swarms.
+One sovereign agent operating environment. PixelHQ is the common human-facing interface; Nexus is its capability kernel, CouncilOps its executive governance system, Chronos its persistent workforce coordinator, and DreamVault its evolving intelligence.
 
-## Live Demo
+Read the [flagship architecture decision](docs/FLAGSHIP_ARCHITECTURE.md) and [Nexus integration runbook](docs/NEXUS_INTEGRATION.md). The four-module office navigation is an incremental integration: actual Nexus records are available when configured locally; full CouncilOps, Chronos and DreamVault services are not yet connected.
 
-The static PixelHQ Ultra SPA is deployed at: https://dist-zzexctvg.devinapps.com
+## Existing office and observability
 
-## Operational Command Center
-- **Isometric 3D Office**: Real-time agent vitality and P&L visualization.
-- **Deep State Ledger**: Unrestricted SSE stream of ORION-D engineering missions.
-- **Harness Extensions**: Chrome-native bypass and compliance audit tools.
+The React office, A2A engine, terminal bridge and knowledge graph remain in place. Existing static demo (not verified as the current branch): https://dist-zzexctvg.devinapps.com
+
+Do not create separate frontends for flagship capabilities. Keep service boundaries portable, versioned and independently replaceable. See [engineering instructions](AGENTS.md).
