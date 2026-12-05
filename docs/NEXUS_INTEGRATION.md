@@ -4,8 +4,11 @@ This branch adds a local read-only office desk to the existing React office, not
 ## Run locally
 1. Extract the supplied CouncilOps-Nexus-API-v1.zip separately. Follow its README, start API and worker, and create a read-scoped token for your chosen existing subject. Owner records are isolated by JWT subject.
 2. In the PixelHQ shell set NEXUS_URL=http://127.0.0.1:8000 and NEXUS_READ_TOKEN to the read-scoped token. Never use a VITE_ prefix or commit tokens. Restart when token expires.
-3. npm ci (or npm install if no lockfile), then npm run dev. Open the loopback URL and click NEXUS / Capability Gateway. For local build: npm run build and npm run preview. No remote access is enabled by this integration.
+3. npm ci (or npm install if no lockfile), then npm run dev. Open the loopback URL and click PIXELHQ / Command Center. For local build: npm run build and npm run preview. No remote access is enabled by this integration.
 4. Run npm test. For a real invocation use the Nexus package examples/smoke.py with its documented operator token and worker. The dashboard shows records for the same owner, including failed and pending jobs.
+
+## Flagship navigation
+Nexus shows Tools and Audit; CouncilOps shows Goals; Chronos shows Agents, Jobs and Schedules. These are projections of existing Nexus records, not independently implemented subsystems. DreamVault is labeled planned / not connected. See [flagship architecture](FLAGSHIP_ARCHITECTURE.md).
 
 ## Integration contract
 - CouncilOps: server-side submit with registered agent_id, tool_id, arguments and a stable mission/round/step idempotency key; poll invocation(id); wait for approval or terminal state. Never auto-approve.
