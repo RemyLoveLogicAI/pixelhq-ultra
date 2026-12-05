@@ -1,9 +1,13 @@
 import {useEffect,useState} from "react";
 
-const sections=["Goals","Agents","Tools","Jobs","Schedules","Audit"];
+import { modules, viewsForModule } from "../flagship/modules.mjs";
 export default function NexusOffice() {
   const [open,setOpen]=useState(false),[tab,setTab]=useState("Goals");
   const [data,setData]=useState(null),[status,setStatus]=useState("Not connected");
+  const [moduleId,setModuleId]=useState("councilops");
+  const activeModule=modules.find(m=>m.id===moduleId);
+  const sections=viewsForModule(moduleId);
+  function selectModule(id){setModuleId(id);setTab(viewsForModule(id)[0]??"");}
   useEffect(()=>{
     if (!open) return;
     let stopped=false,timer,controller;
@@ -26,15 +30,18 @@ export default function NexusOffice() {
   const btn={background:"#172b32",color:"#b5fff1",border:"1px solid #467d78",borderRadius:6,padding:"8px 12px",cursor:"pointer"};
   const rows=data?({Goals:data.goals.map(g=>[g.title,g.completed_runs+" completed runs"]),Agents:data.agents.map(a=>[a.name,a.tools.join(", ")]),Tools:data.tools.map(t=>[t.id,t.kind+(t.approval_required?" / approval":"")+(t.nft_required?" / NFT entitlement":"")]),Jobs:data.invocations.map(j=>[j.tool_id,j.status]),Schedules:data.schedules.map(s=>[s.tool_id,s.active?"Next "+new Date(s.next_run*1000).toLocaleString():"Inactive"]),Audit:[["Hash chain",data.audit.checked===0?"Empty: no evidence yet":data.audit.valid?"Consistent (unsigned)":"Invalid"],["Records checked",String(data.audit.checked)]]}[tab]||[]):[];
   return <aside style={panel}>
-    <button type="button" style={btn} aria-expanded={open} onClick={()=>setOpen(!open)}>NEXUS / Capability Gateway {open?"−":"+"}</button>
-    {open&&<section aria-label="Nexus capability gateway" style={{background:"#0d161d",border:"1px solid #467d78",padding:14,borderRadius:8,width:"min(560px,calc(100vw - 64px))",maxHeight:"60vh",overflow:"auto",boxShadow:"0 10px 45px #0009"}}>
-      <h2 style={{fontSize:18,margin:"0 0 8px"}}>Sovereign capability desk</h2>
+    <button type="button" style={btn} aria-expanded={open} onClick={()=>setOpen(!open)}>PIXELHQ / Command Center {open?"−":"+"}</button>
+    {open&&<section aria-label="PixelHQ flagship command center" style={{background:"#0d161d",border:"1px solid #467d78",padding:14,borderRadius:8,width:"min(560px,calc(100vw - 64px))",maxHeight:"60vh",overflow:"auto",boxShadow:"0 10px 45px #0009"}}>
+      <h2 style={{fontSize:18,margin:"0 0 8px"}}>PixelHQ ULTRA · Sovereign office</h2>
       <p role="status">{status} {data&&" · observed "+new Date(data.observed_at).toLocaleTimeString()}</p>
       <p style={{color:"#9bb9ba",fontSize:12}}>Real Nexus records only. Office simulation remains separate. Read-only local projection; no browser credentials.</p>
-      <nav aria-label="Nexus sections" style={{display:"flex",flexWrap:"wrap",gap:5}}>{sections.map(s=><button type="button" key={s} aria-pressed={s===tab} style={{...btn,background:s===tab?"#285a56":"#172b32"}} onClick={()=>setTab(s)}>{s}</button>)}</nav>
+      <nav aria-label="Flagship subsystems" style={{display:"flex",flexWrap:"wrap",gap:5}}>{modules.map(m=><button type="button" key={m.id} aria-pressed={m.id===moduleId} style={{...btn,background:m.id===moduleId?"#285a56":"#172b32"}} onClick={()=>selectModule(m.id)}>{m.name}</button>)}</nav>
+      <h3 style={{marginBottom:4}}>{activeModule.name} · {activeModule.role}</h3>
+      <p style={{fontSize:12,color:"#9bb9ba"}}>{activeModule.state==="planned"?"Planned / not connected":"Partial integration"} — {activeModule.detail}</p>
+      {!!sections.length&&<nav aria-label="Subsystem views" style={{display:"flex",flexWrap:"wrap",gap:5}}>{sections.map(s=><button type="button" key={s} aria-pressed={s===tab} style={{...btn,background:s===tab?"#285a56":"#172b32"}} onClick={()=>setTab(s)}>{s}</button>)}</nav>}
       {rows.map(([label,value],i)=><div key={i} style={{padding:"10px 0",borderBottom:"1px solid #293940",overflowWrap:"anywhere"}}><strong>{label}</strong><div style={{color:"#a7c8c4",fontSize:12}}>{value}</div></div>)}
-      {!rows.length&&<p>{data?"No records in this view.":"Start Nexus and configure the local gateway."}</p>}
-      {data&&<p style={{fontSize:11,color:"#9bb9ba"}}>First page only. Goal run counts are activity proxies, not verified business outcomes.</p>}
+      {!!sections.length&&!rows.length&&<p>{data?"No records in this view.":"Start Nexus and configure the local gateway."}</p>}
+      {data&&sections.length>0&&<p style={{fontSize:11,color:"#9bb9ba"}}>First page only. Goal run counts are activity proxies, not verified business outcomes.</p>}
     </section>}
   </aside>;
 }
